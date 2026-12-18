@@ -1,0 +1,4 @@
+.env
+config/instances.json
+node_modules
+test

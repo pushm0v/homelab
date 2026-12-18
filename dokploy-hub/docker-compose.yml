@@ -1,0 +1,11 @@
+services:
+  dokploy-hub:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      CONFIG_PATH: /app/config/instances.json
+    volumes:
+      - ./config/instances.json:/app/config/instances.json:ro

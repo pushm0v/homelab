@@ -1,0 +1,8 @@
+{
+  "pollIntervalSeconds": 15,
+  "instances": [
+    { "id": "canary", "name": "Homelab (canary, agent)", "url": "http://127.0.0.1:4101", "apiKey": "canary-key" },
+    { "id": "legacy", "name": "VPS (v0.29, legacy monitoring)", "url": "http://127.0.0.1:4102", "apiKey": "legacy-key" },
+    { "id": "offline", "name": "Old box (offline)", "url": "http://127.0.0.1:4199", "apiKey": "nope" }
+  ]
+}

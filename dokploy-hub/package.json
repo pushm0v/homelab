@@ -1,0 +1,16 @@
+{
+  "name": "dokploy-hub",
+  "version": "0.1.0",
+  "description": "Central read-only dashboard for many Dokploy instances",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "mock": "node test/mock-dokploy.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}

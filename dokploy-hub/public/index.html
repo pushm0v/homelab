@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Dokploy Hub</title>
+	<link rel="stylesheet" href="/style.css" />
+	<script type="module" src="/app.js"></script>
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5v-11Zm2 1.2v8.6l7 3.5 7-3.5V7.7l-7-3.5-7 3.5Zm3 1.8 4 2 4-2v2l-4 2-4-2v-2Z"/></svg>
+			<h1>Dokploy Hub</h1>
+		</div>
+		<div class="topbar-actions">
+			<span id="updated" class="muted" aria-live="polite">Loading…</span>
+			<button id="refresh" type="button">Refresh</button>
+			<button id="theme" type="button" aria-label="Toggle theme">Theme</button>
+		</div>
+	</header>
+
+	<main>
+		<section id="kpis" class="kpis" aria-label="Summary"></section>
+
+		<section aria-labelledby="problems-h" class="panel" id="problems-panel">
+			<h2 id="problems-h">Needs attention</h2>
+			<ul id="problems" class="problems"></ul>
+		</section>
+
+		<section aria-labelledby="instances-h">
+			<h2 id="instances-h">Instances</h2>
+			<div id="instances" class="cards"></div>
+		</section>
+
+		<section aria-labelledby="services-h" class="panel">
+			<div class="panel-head">
+				<h2 id="services-h">Services <span id="services-count" class="muted"></span></h2>
+				<div class="filters">
+					<input id="svc-search" type="search" placeholder="Search name, project, server…" aria-label="Search services" />
+					<select id="svc-instance" aria-label="Filter by instance"><option value="">All instances</option></select>
+					<select id="svc-status" aria-label="Filter by status">
+						<option value="">All statuses</option>
+						<option value="error">Error</option>
+						<option value="running">Deploying</option>
+						<option value="done">Deployed</option>
+						<option value="idle">Idle</option>
+					</select>
+				</div>
+			</div>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Status</th><th>Service</th><th>Type</th><th>Project / Env</th><th>Instance</th><th>Server</th><th>Last deploy</th></tr></thead>
+					<tbody id="services"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section aria-labelledby="deploys-h" class="panel">
+			<h2 id="deploys-h">Recent deployments</h2>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th>Status</th><th>Service</th><th>Title</th><th>Instance</th><th>Started</th><th>Duration</th></tr></thead>
+					<tbody id="deployments"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

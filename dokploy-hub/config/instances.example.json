@@ -1,0 +1,30 @@
+{
+  "pollIntervalSeconds": 30,
+  "requestTimeoutMs": 10000,
+  "checkUpdates": true,
+  "instances": [
+    {
+      "id": "homelab",
+      "name": "Homelab",
+      "url": "https://dokploy.home.example.com",
+      "apiKey": "env:DOKPLOY_HOMELAB_API_KEY"
+    },
+    {
+      "id": "vps-sg",
+      "name": "VPS Singapore",
+      "url": "https://panel.example.com",
+      "apiKey": "env:DOKPLOY_VPS_SG_API_KEY",
+      "containers": false
+    },
+    {
+      "id": "behind-cf-access",
+      "name": "Behind Cloudflare Access",
+      "url": "https://dokploy.internal.example.com",
+      "apiKey": "env:DOKPLOY_INTERNAL_API_KEY",
+      "headers": {
+        "CF-Access-Client-Id": "env:CF_ACCESS_CLIENT_ID",
+        "CF-Access-Client-Secret": "env:CF_ACCESS_CLIENT_SECRET"
+      }
+    }
+  ]
+}
